@@ -209,6 +209,7 @@
 
   .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
   .info-card{background:var(--surface);border-radius:26px;padding:34px 26px;text-align:center;box-shadow:0 14px 30px -16px rgba(42,36,31,0.18);}
+  address{overflow-wrap:break-word;}
   .info-card .ic{font-size:2.3rem;margin-bottom:12px;}
   .info-card h3{font-size:1.2rem;font-weight:600;margin-bottom:10px;}
   .info-card address,.info-card p{color:var(--ink-soft);font-style:normal;line-height:1.6;font-size:1.02rem;}
@@ -257,34 +258,41 @@
 
   .site-section{background:var(--surface);}
   .site-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
-  .site-card{background:var(--creme);border-radius:30px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;}
+  .site-card{background:var(--creme);border-radius:30px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;border:2px solid transparent;}
+  .site-card.anjoma{border-color:var(--rouge);}
+  .site-card.mangarano{border-color:var(--bleu);}
+  .site-card.citecanada{border-color:var(--vert-fonce);}
+  .site-ribbon{color:#fff;font-size:0.82rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:10px 20px;display:flex;align-items:center;gap:8px;}
+  .site-ribbon .dot{width:7px;height:7px;border-radius:50%;background:#fff;}
+  .site-card.anjoma .site-ribbon{background:var(--rouge);}
+  .site-card.mangarano .site-ribbon{background:var(--bleu);}
+  .site-card.citecanada .site-ribbon{background:var(--vert-fonce);}
   .site-photo{height:220px;}
   .site-photo img{width:100%;height:100%;object-fit:cover;}
   .site-body{padding:30px 32px 34px;}
-  .site-eyebrow{display:flex;align-items:center;gap:9px;font-weight:700;font-size:0.9rem;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:8px;}
-  .site-eyebrow .dot{width:9px;height:9px;border-radius:50%;}
-  .site-card.anjoma .site-eyebrow{color:var(--rouge-fonce);}
-  .site-card.anjoma .dot{background:var(--rouge);}
-  .site-card.mangarano .site-eyebrow{color:var(--bleu-fonce);}
-  .site-card.mangarano .dot{background:var(--bleu);}
-  .site-card.citecanada .site-eyebrow{color:var(--vert-fonce);}
-  .site-card.citecanada .dot{background:var(--vert-fonce);}
+  .site-card.anjoma .site-body{background:#fdeaed;}
+  .site-card.mangarano .site-body{background:#e6f6fa;}
+  .site-card.citecanada .site-body{background:#f1f6e1;}
   .site-card h3{font-size:1.6rem;font-weight:600;margin-bottom:10px;}
   .site-card p{color:var(--ink-soft);line-height:1.65;font-size:1.08rem;margin-bottom:14px;}
   .site-addr{font-size:1rem;font-weight:600;color:var(--ink);display:flex;gap:8px;align-items:flex-start;}
 
   .prog-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
-  .prog-card{background:var(--surface);border-radius:26px;padding:30px 24px;box-shadow:0 14px 30px -16px rgba(42,36,31,0.18);border-top:4px solid var(--vert);transition:transform .25s ease;}
-  .prog-card:nth-child(2){border-top-color:var(--bleu);}
-  .prog-card:nth-child(3){border-top-color:var(--rouge);}
-  .prog-card:nth-child(4){border-top-color:var(--orange);}
+  .prog-card{background:#f1f6e1;border-radius:26px;padding:30px 24px;box-shadow:0 14px 30px -16px rgba(42,36,31,0.18);transition:transform .25s ease;}
+  .prog-card:nth-child(2){background:#e6f6fa;}
+  .prog-card:nth-child(3){background:#fdeaed;}
+  .prog-card:nth-child(4){background:#fdece1;}
   .prog-card:hover{transform:translateY(-6px);}
   .prog-card .ic{
-    font-size:1.9rem;margin-bottom:14px;width:60px;height:60px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;background:var(--creme);
+    font-size:1.6rem;margin-bottom:14px;width:56px;height:56px;border-radius:16px;
+    display:flex;align-items:center;justify-content:center;background:var(--vert-fonce);
+    box-shadow:0 10px 18px -8px var(--vert-fonce);
     transition:all .25s ease;
   }
-  .prog-card:hover .ic{background:var(--jaune);transform:scale(1.08) rotate(-4deg);}
+  .prog-card:nth-child(2) .ic{background:var(--bleu);box-shadow:0 10px 18px -8px var(--bleu);}
+  .prog-card:nth-child(3) .ic{background:var(--rouge);box-shadow:0 10px 18px -8px var(--rouge);}
+  .prog-card:nth-child(4) .ic{background:var(--orange);box-shadow:0 10px 18px -8px var(--orange);}
+  .prog-card:hover .ic{transform:scale(1.08) rotate(-4deg);}
   .prog-card h3{font-size:1.25rem;font-weight:600;margin-bottom:8px;font-family:'Fraunces',serif;}
   .prog-card p{color:var(--ink-soft);font-size:1.05rem;line-height:1.55;}
 
@@ -292,6 +300,11 @@
   .portal-banner h2{color:#fff;font-size:2rem;margin-bottom:10px;}
   .portal-banner p{color:rgba(255,255,255,0.85);max-width:460px;line-height:1.6;font-size:1.1rem;}
   .portal-banner .btn-primary{background:#fff;color:var(--bleu-fonce);box-shadow:none;}
+  .cta-banner{background:linear-gradient(125deg,var(--bleu-fonce),var(--bleu) 55%,var(--vert-fonce));border-radius:34px;padding:52px 40px;color:#fff;text-align:center;}
+  .cta-banner h2{color:#fff !important;}
+  .cta-banner p{color:rgba(255,255,255,0.88) !important;}
+  .cta-banner .btn-primary{background:#fff;color:var(--bleu-fonce);box-shadow:none;}
+  .cta-banner .btn-ghost{background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.55);color:#fff;}
 
   .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
   .gal-item{border-radius:22px;overflow:hidden;height:200px;box-shadow:0 10px 24px -14px rgba(42,36,31,0.25);position:relative;}
@@ -397,10 +410,10 @@
     </div>
   </section>
 
-  <section style="background:var(--surface);text-align:center;">
-    <div class="wrap">
+  <section class="wrap">
+    <div class="cta-banner">
       <h2 style="font-size:1.9rem;margin-bottom:16px;">Envie de nous rejoindre ?</h2>
-      <p style="color:var(--ink-soft);font-size:1.1rem;margin-bottom:28px;">Consultez les modalités d'inscription ou l'Espace Parents pour le suivi de la scolarité.</p>
+      <p style="font-size:1.1rem;margin-bottom:28px;">Consultez les modalités d'inscription ou l'Espace Parents pour le suivi de la scolarité.</p>
       <a href="inscriptions.html" class="btn btn-primary" style="margin-right:12px;">Inscriptions</a>
       <a href="#" class="btn btn-ghost">🔒 Espace Parents</a>
     </div>
